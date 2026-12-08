@@ -1,0 +1,14 @@
+[theme]
+base = "dark"
+primaryColor = "#16B8B0"
+backgroundColor = "#071827"
+secondaryBackgroundColor = "#103B52"
+textColor = "#F0F6FA"
+font = "sans serif"
+
+# Streamlit's secure defaults (CORS and XSRF protection on) are intentionally left untouched.
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

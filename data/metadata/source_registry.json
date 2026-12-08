@@ -1,0 +1,334 @@
+{
+  "dataset": {
+    "name": "Global Average Absolute Sea Level Change, 1880-2023 (EPA Climate Change Indicator: Sea Level, Figure 1)",
+    "local_file": "epa-sea-level.csv",
+    "scope": "Global mean sea level (not a single station or region)",
+    "temporal_coverage": "1880-2023, annual",
+    "unit": "inches (anomaly; CSIRO series equals 0 in 1880)",
+    "provenance_status": "The CSV was supplied with the repository. Its exact download URL and retrieval date are NOT recorded and could not be verified; only its SHA-256 is recorded. On 2026-11-28 its parsed contents were compared cell by cell with a published third-party copy (DataHub core/sea-level-rise 'epa-sea-level.csv'): identical header, 144 rows, years 1880-2023, identical missing-value pattern and 433 of 433 numeric cells equal (max difference 0). The comparison used a text transcription returned by a fetch tool, not a byte-exact download, so file checksums were NOT compared. Values for CSIRO 1880-1989 also equal EPA's August 2016 edition, but CSIRO 1990-2013 and all NOAA values differ from that edition, so the file is NOT the 2016 edition. The official EPA Figure 1 file for the 1880-2023 edition could not be retrieved, so the file is NOT established to be an unmodified EPA download; its origin before the third-party copy is UNKNOWN.",
+    "expected_sha256": "3664535a20c45493a78098c058036a1509b55744bc181c98432bc98ab5249bf5",
+    "expected_sha256_note": "SHA-256 of the file as shipped with this repository. It proves the file is unchanged since release; it does NOT prove the file is identical to any particular EPA download, because the original download URL is unknown."
+  },
+  "sources": [
+    {
+      "series": "CSIRO Adjusted Sea Level (+ Lower/Upper Error Bound)",
+      "publisher": "CSIRO (Commonwealth Scientific and Industrial Research Organisation), Australia",
+      "method": "Tide-gauge reconstruction of global mean sea level; GIA-corrected; error bounds are +/-1 standard deviation (EPA documentation)",
+      "citation": "Church, J.A. and White, N.J. (2011), Surveys in Geophysics 32(4), 585-602; EPA cites CSIRO (2017) update",
+      "reference_urls": [
+        "www.cmar.csiro.au/sealevel/sl_data_cmar.html",
+        "https://research.csiro.au/slrwavescoast/sea-level"
+      ],
+      "underlying_data": "Permanent Service for Mean Sea Level (PSMSL), www.psmsl.org/data",
+      "coverage": "1880-2013 in this file",
+      "geography": "Global mean",
+      "dataset_title": "Update of Reconstructed GMSL from 1880 to 2013 (CSIRO sea-level data page); EPA cites the CSIRO 2017 update to Church & White (2011)",
+      "official_source_url": "https://research.csiro.au/slrwavescoast/sea-level/measurements-and-data/sea-level-data",
+      "legacy_source_url_cited_by_epa": "http://www.cmar.csiro.au/sealevel/sl_data_cmar.html",
+      "download_url": {
+        "value": "https://research.csiro.au/slrwavescoast/?ddownload=327",
+        "status": "listed on the official CSIRO page (379.6 KB, file format not stated); NOT downloaded or compared with the EPA file; the EPA CSV is a compilation whose values were not matched to it"
+      },
+      "units": {
+        "epa_file": "inches (anomaly, CSIRO = 0 in 1880)",
+        "publisher_page": "UNKNOWN - units and reference level not stated on the CSIRO page"
+      },
+      "temporal_coverage_publisher": "tide-gauge reconstruction to the end of 2013 (CSIRO page)",
+      "update_frequency": "'Datasets are updated regularly' (no schedule stated)",
+      "licence": "UNVERIFIED - no licence stated; acknowledge the source (CSIRO page)",
+      "retrieval_timestamp": "NOT RETRIEVED",
+      "gia_note": "EPA documentation describes the series as GIA-corrected; the CSIRO page does not state this, PSMSL states it for the 2006 version",
+      "verification_status": "source page VERIFIED 2026-11-23; file content UNVERIFIED"
+    },
+    {
+      "series": "NOAA Adjusted Sea Level",
+      "publisher": "NOAA Laboratory for Satellite Altimetry (data compiled by US EPA)",
+      "method": "Satellite altimetry (TOPEX/Poseidon, Jason-1/2/3, Sentinel-6 MF); inverted-barometer correction and seasonal signal removed; no GIA correction; EPA computed annual means from monthly values",
+      "citation": "NOAA (2024), Laboratory for Satellite Altimetry: Sea level rise, retrieved by EPA 1 March 2024",
+      "reference_urls": [
+        "www.star.nesdis.noaa.gov/sod/lsa/SeaLevelRise/LSA_SLR_timeseries_global.php",
+        "https://sealevel.jpl.nasa.gov"
+      ],
+      "coverage": "1993-2023 in this file",
+      "geography": "Global mean, 66S-66N (~90% of ocean surface)",
+      "dataset_title": "NOAA Laboratory for Satellite Altimetry Sea Level Rise Products: global and regional sea level time series (NCEI record LSA-SLR)",
+      "official_source_url": "https://www.star.nesdis.noaa.gov/sod/lsa/SeaLevelRise/LSA_SLR_timeseries_global.php",
+      "catalogue_url": "https://www.ncei.noaa.gov/archive/accession/LSA-SLR",
+      "download_url": {
+        "value": "https://www.star.nesdis.noaa.gov/sod/lsa/SeaLevelRise/slr/ (CSV/NetCDF files such as slr_sla_gbl_free_all_66.csv)",
+        "status": "listed on the official STAR page; NOT downloaded; which of the four global series EPA used (seasonal signal kept/removed, 90 deg reference or multi-mission 66 deg) is UNVERIFIED"
+      },
+      "units": {
+        "epa_file": "inches (EPA-converted anomaly)",
+        "publisher_page": "UNKNOWN - units not stated on the STAR page"
+      },
+      "temporal_coverage_publisher": "from 1992 (TOPEX/Poseidon track) / 1991 (multi-mission); no end date stated",
+      "update_frequency": "quarterly (NCEI catalogue record); not stated on the STAR page",
+      "licence": "UNVERIFIED - experimental, non-operational product; no licence; acknowledgment required",
+      "retrieval_timestamp": "NOT RETRIEVED (EPA retrieved it 1 March 2024 per EPA reference 5)",
+      "verification_status": "source page VERIFIED 2026-11-23; file content UNVERIFIED"
+    }
+  ],
+  "publisher_of_compilation": "US Environmental Protection Agency (EPA), Climate Change Indicators: Sea Level",
+  "indicator_page": "https://epa.gov/climate-indicators/climate-change-indicators-sea-level",
+  "documentation_pdf": "https://www.epa.gov/system/files/documents/2024-06/sea-level_documentation.pdf",
+  "documentation_retrieved": "2026-11-21",
+  "update_frequency": "Not stated by EPA (documentation lists revisions April 2010 - June 2024)",
+  "license_and_terms": "UNVERIFIED for this file. See licence_notes for the exact statements found on EPA, CSIRO and NOAA pages (no file-specific licence was found).",
+  "attribution": "Data: US EPA (Climate Change Indicators: Sea Level) using CSIRO (Church & White 2011, updated) and NOAA Laboratory for Satellite Altimetry data.",
+  "limitations": [
+    "CSIRO is GIA-corrected; NOAA altimetry is not - the two products measure slightly different quantities.",
+    "The satellite record is short relative to multi-year climate cycles (ENSO, PDO).",
+    "EPA documents no baseline/reference year for the plotted anomaly; the CSIRO series is zero in 1880 by construction.",
+    "EPA documentation does not describe how the two series should be merged; the calibration here is this project's own assumption."
+  ],
+  "verification_status": {
+    "download_url": "UNKNOWN - the origin of the local 1880-2023 file is not recorded; EPA's current indicator page shows no Figure 1 CSV link",
+    "retrieval_date": "UNKNOWN - not recorded",
+    "licence": "UNVERIFIED for this file - EPA states no file-specific licence; see licence_notes",
+    "content_vs_epa_figure": "UNVERIFIED against EPA's own 1880-2023 file (not retrievable). Local values equal a third-party copy (DataHub) - see match_attempts.content_comparisons",
+    "source_organisations_and_documentation": "VERIFIED against the EPA indicator page and documentation PDF (fetched 2026-11-21)",
+    "automated_downloader": "NOT PROVIDED - official EPA endpoint for the 1880-2023 file could not be verified",
+    "source_pages_checked": "VERIFIED on 2026-11-23 (page text only; no data files retrieved)",
+    "content_vs_third_party_copy": "VERIFIED 2026-11-28: 433/433 numeric cells equal, text transcription, not byte-level"
+  },
+  "documentation_retrieved_note": "Date this project fetched the EPA documentation PDF. It is NOT the retrieval date of the CSV.",
+  "schema_version": 2,
+  "verification_log": {
+    "pages_checked_on": "2026-11-23",
+    "method": "Public web pages were read with an automated fetch tool that returns a summary of the page text; quoted facts below come from those summaries. No data files were downloaded: the build environment has no network access for shell commands, and EPA's ROE host disallows automated fetching of its CSV.",
+    "pages": [
+      "https://epa.gov/climate-indicators/climate-change-indicators-sea-level",
+      "https://19january2025snapshot.epa.gov/climate-indicators/climate-change-indicators-sea-level",
+      "https://cfpub.epa.gov/roe/indicator.cfm?i=87",
+      "https://www.epa.gov/system/files/documents/2024-06/sea-level_documentation.pdf (fetched 2026-11-21)",
+      "https://19january2025snapshot.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "https://research.csiro.au/slrwavescoast/sea-level/measurements-and-data/sea-level-data",
+      "https://psmsl.org/products/reconstructions/church.php",
+      "https://www.star.nesdis.noaa.gov/sod/lsa/SeaLevelRise/LSA_SLR_timeseries_global.php",
+      "https://catalog.data.gov/dataset/noaa-laboratory-for-satellite-altimetry-sea-level-rise-products-global-and-regional-sea-le-1992"
+    ]
+  },
+  "epa_findings": {
+    "figure_1_csv_link_on_indicator_page": "NOT FOUND - the current EPA indicator page text (and its Jan/Feb 2025 versions) exposes a download link only for Figure 2 (relative sea level map), not for Figure 1",
+    "figure_2_csv_not_used_here": "https://19january2025snapshot.epa.gov/system/files/other-files/2024-06/sea-level_fig-2.csv",
+    "older_edition_csv_listed_by_epa": {
+      "url": "https://cfpub.epa.gov/roe/download/317_sea-level_exh-1.csv",
+      "note": "Listed on EPA's Report on the Environment page (page last updated 4 Oct 2023) as Exhibit 1, global average absolute sea level change 1880-2021. It is an EARLIER EDITION covering 1880-2021, not retrieved here, and NOT established as the origin of the local 1880-2023 file."
+    }
+  },
+  "licence_notes": {
+    "epa_general_statement": "EPA web disclaimer page (Jan 2025 snapshot): documents 'may be freely distributed and used for non-commercial, scientific and educational purposes'; commercial use 'may be protected under the U.S. and Foreign Copyright Laws'; individual documents may carry different terms; permission for copyrighted items not produced by EPA must be secured from the owner; non-EPA data are not verified by EPA. This is a general web-site statement, not a licence for this CSV.",
+    "csiro": "No licence or formal terms stated on the CSIRO sea-level data page; the only usage statement is 'Please acknowledge the appropriate source if you use any of these data sets.'",
+    "noaa": "STAR page: data are 'provided for experimental use only and are not official operational NOAA products'. NCEI catalogue record: 'This is not an official NOAA operational product...'; no warranty; required acknowledgment: 'Altimetry data are provided by the NOAA Laboratory for Satellite Altimetry.'",
+    "conclusion": "UNVERIFIED. Evidence is indirect and mixed (EPA general web statement, NOAA acknowledgment policy, a third-party PDDL label with a CSIRO 'unaltered' condition). Redistribution of the raw CSV, and of derived series built from CSIRO values, should be cleared with the data owners before a public release; keep attribution to EPA, CSIRO and NOAA.",
+    "datahub": "DataHub package page (read 2026-11-28 via a fetch summary; verify on the page): licence 'ODC-PDDL-1.0'; states CSIRO figures are copyright CSIRO and may be used only if unaltered and the source is acknowledged. A third party's licence label is not a licence from EPA/CSIRO/NOAA.",
+    "noaa_lsa_policy": "NOAA LSA products policy page (dated 2008-01-01, read 2026-11-28): data free of charge for research use, 'best effort' quality; acknowledgment 'Altimetry data are provided by the NOAA Laboratory for Satellite Altimetry.' No further licence stated.",
+    "epa_2024_documentation": "EPA June 2024 technical documentation (read 2026-11-28): Figure 1 titled 1880-2023; NOAA data retrieved 2024-03-01; no licence or reuse statement."
+  },
+  "datasets": [
+    {
+      "dataset_id": "epa_sea_level_csv",
+      "role": "primary raw dataset (authentic observations)",
+      "dataset_name": "Global Average Absolute Sea Level Change, 1880-2023 (EPA Climate Change Indicators: Sea Level, Figure 1)",
+      "publisher": "US Environmental Protection Agency (compilation of CSIRO and NOAA series)",
+      "official_source_url": "https://epa.gov/climate-indicators/climate-change-indicators-sea-level",
+      "download_url": "UNKNOWN",
+      "retrieval_timestamp": "UNKNOWN",
+      "local_filename": "epa-sea-level.csv",
+      "file_format": "CSV, UTF-8, comma-separated, header row",
+      "sha256": "3664535a20c45493a78098c058036a1509b55744bc181c98432bc98ab5249bf5",
+      "licence": "UNVERIFIED",
+      "measurement_units": "inches (anomaly; CSIRO series = 0 in 1880)",
+      "temporal_coverage": "1880-2023, annual (CSIRO 1880-2013; NOAA 1993-2023)",
+      "geographic_coverage": "global mean (NOAA altimetry 66S-66N)",
+      "methodology_reference": "https://www.epa.gov/system/files/documents/2024-06/sea-level_documentation.pdf",
+      "transformation_history": [
+        "none - stored unmodified at the repository root; read-only for the pipeline"
+      ],
+      "verification_status": "checksum VERIFIED against registry; parsed contents IDENTICAL (433/433 numeric cells, headers, years, missing pattern) to a third-party public copy (DataHub core/sea-level-rise epa-sea-level.csv) on 2026-11-28, compared from a text transcription, not a byte checksum; download URL/retrieval date of the LOCAL file UNKNOWN; licence UNVERIFIED (evidence in licence_notes); NOT established to be an unmodified EPA download (EPA's own 1880-2023 CSV was not retrievable)",
+      "content_comparison_ref": "match_attempts.content_comparisons"
+    },
+    {
+      "dataset_id": "csiro_gmsl_reconstruction",
+      "role": "component series (not held as a separate file)",
+      "dataset_name": "CSIRO reconstructed global mean sea level (Church & White 2011, updated to 2013)",
+      "publisher": "CSIRO",
+      "official_source_url": "https://research.csiro.au/slrwavescoast/sea-level/measurements-and-data/sea-level-data",
+      "download_url": "https://research.csiro.au/slrwavescoast/?ddownload=327 (listed by CSIRO; not downloaded)",
+      "retrieval_timestamp": "NOT RETRIEVED",
+      "local_filename": "columns 'CSIRO Adjusted Sea Level', 'Lower Error Bound', 'Upper Error Bound' of epa-sea-level.csv",
+      "file_format": "n/a (embedded in the EPA CSV)",
+      "sha256": "n/a",
+      "licence": "UNVERIFIED (no licence stated; acknowledgement requested)",
+      "measurement_units": "inches in the EPA file; publisher units UNKNOWN",
+      "temporal_coverage": "1880-2013 in the local file",
+      "geographic_coverage": "global mean",
+      "methodology_reference": "Church & White (2011), Surveys in Geophysics 32(4), 585-602",
+      "transformation_history": [
+        "EPA compilation (details in EPA documentation)",
+        "unchanged by this project except as listed for the analytical series"
+      ],
+      "verification_status": "publisher page VERIFIED; file content UNVERIFIED"
+    },
+    {
+      "dataset_id": "noaa_lsa_gmsl",
+      "role": "component series (not held as a separate file)",
+      "dataset_name": "NOAA Laboratory for Satellite Altimetry global sea level time series",
+      "publisher": "NOAA NESDIS STAR Laboratory for Satellite Altimetry",
+      "official_source_url": "https://www.star.nesdis.noaa.gov/sod/lsa/SeaLevelRise/LSA_SLR_timeseries_global.php",
+      "download_url": "https://www.star.nesdis.noaa.gov/sod/lsa/SeaLevelRise/slr/ (listed by NOAA; not downloaded)",
+      "retrieval_timestamp": "NOT RETRIEVED",
+      "local_filename": "column 'NOAA Adjusted Sea Level' of epa-sea-level.csv",
+      "file_format": "n/a (embedded in the EPA CSV)",
+      "sha256": "n/a",
+      "licence": "UNVERIFIED (experimental product; acknowledgment required)",
+      "measurement_units": "inches in the EPA file; publisher units UNKNOWN",
+      "temporal_coverage": "1993-2023 in the local file",
+      "geographic_coverage": "global mean over 66S-66N (not GIA-corrected)",
+      "methodology_reference": "EPA documentation; NOAA STAR page",
+      "transformation_history": [
+        "EPA annual means of monthly values",
+        "shifted by the calibration offset in the analytical series"
+      ],
+      "verification_status": "publisher page VERIFIED; file content UNVERIFIED"
+    },
+    {
+      "dataset_id": "analytical_series_spliced",
+      "role": "derived (assumption-based analytical construction; default)",
+      "dataset_name": "Spliced analytical sea-level series",
+      "publisher": "this project (TIDEVISION AI)",
+      "official_source_url": "n/a",
+      "download_url": "n/a",
+      "retrieval_timestamp": "n/a (generated)",
+      "local_filename": "data/processed/sea_level_analytical.csv (generated, git-ignored)",
+      "file_format": "CSV",
+      "sha256": "NOT TRACKED (regenerated deterministically)",
+      "licence": "inherits the unverified licence of its inputs",
+      "measurement_units": "inches (anomaly)",
+      "temporal_coverage": "1880-2023",
+      "geographic_coverage": "global mean",
+      "methodology_reference": "docs/MODEL_METHODOLOGY.md; src/data/calibration.py",
+      "transformation_history": [
+        "clean_raw (header strip, sort, Year int)",
+        "validate_raw",
+        "calibrate (additive offset = mean CSIRO-NOAA over the overlap window)",
+        "splice (CSIRO to 2013, NOAA+offset after)",
+        "validate_analytical"
+      ],
+      "verification_status": "reproducible from the raw file; NOT a homogeneous measurement record"
+    },
+    {
+      "dataset_id": "analytical_series_csiro_only",
+      "role": "derived (no calibration; selectable in the sidebar)",
+      "dataset_name": "CSIRO-only analytical series",
+      "publisher": "this project (TIDEVISION AI)",
+      "official_source_url": "n/a",
+      "download_url": "n/a",
+      "retrieval_timestamp": "n/a (generated)",
+      "local_filename": "in memory (not written to disk)",
+      "file_format": "n/a",
+      "sha256": "NOT TRACKED",
+      "licence": "inherits the unverified licence of its inputs",
+      "measurement_units": "inches (anomaly)",
+      "temporal_coverage": "1880-2013",
+      "geographic_coverage": "global mean",
+      "methodology_reference": "src/data/transformation.py",
+      "transformation_history": [
+        "clean_raw",
+        "validate_raw",
+        "select CSIRO values (no NOAA, no offset)"
+      ],
+      "verification_status": "reproducible from the raw file"
+    },
+    {
+      "dataset_id": "provenance_record",
+      "role": "derived metadata",
+      "dataset_name": "Provenance record",
+      "publisher": "this project (TIDEVISION AI)",
+      "official_source_url": "n/a",
+      "download_url": "n/a",
+      "retrieval_timestamp": "n/a (generated at pipeline run; timestamp field changes each run)",
+      "local_filename": "data/metadata/provenance.json",
+      "file_format": "JSON",
+      "sha256": "NOT TRACKED",
+      "licence": "MIT (code/metadata of this project)",
+      "measurement_units": "n/a",
+      "temporal_coverage": "n/a",
+      "geographic_coverage": "n/a",
+      "methodology_reference": "docs/DATA_PROVENANCE.md",
+      "transformation_history": [
+        "written by python -m src.data.pipeline"
+      ],
+      "verification_status": "generated"
+    }
+  ],
+  "match_attempts": {
+    "checked_on": "2026-11-23, 2026-11-26 and 2026-11-28",
+    "goal": "match epa-sea-level.csv against an authoritative or published copy",
+    "result": "PARTIAL: content equal to a third-party public copy (DataHub) - 433/433 numeric cells; EPA ORIGIN NOT ESTABLISHED; not a byte/checksum match; the file is NOT the EPA August 2016 edition",
+    "attempts": [
+      {
+        "target": "EPA Figure 1 CSV, current edition (1880-2023)",
+        "outcome": "no download link on the EPA indicator page text (only Figure 2 has one); URL could not be determined"
+      },
+      {
+        "target": "EPA ROE exhibit 1 CSV, 2021 edition (1880-2021): https://cfpub.epa.gov/roe/download/317_sea-level_exh-1.csv",
+        "outcome": "listed on the EPA page; fetch refused (robots_disallowed); different edition in any case"
+      },
+      {
+        "target": "historical EPA Figure 1 URL cited by DataHub: http://www3.epa.gov/climatechange/images/indicator_downloads/sea-level_fig-1.csv",
+        "outcome": "cited by a third party for the 1880-2014 edition; not on the fetch allowlist, not retrieved; not claimed as the origin"
+      },
+      {
+        "target": "public repo a-mt/fcc-sea-level-predictor, epa-sea-level.csv",
+        "outcome": "GitHub page shows the identical five-column header and 135 lines (header + 134 rows = 1880-2013, consistent with the local file's CSIRO years); raw file fetch refused (robots_disallowed), so values were not compared"
+      },
+      {
+        "target": "EPA Figure 1 CSV, August 2016 edition (1880-2015): https://www.epa.gov/sites/default/files/2016-08/sea-level_fig-1.csv",
+        "outcome": "fetched 2026-11-28 as text and compared: CSIRO columns equal the local file for all 110 years 1880-1989; 1990-2013 differ (up to 0.09 in); all 23 NOAA values differ (up to 0.26 in); covers 1880-2015. Therefore the local file is a different data vintage, not this edition."
+      },
+      {
+        "target": "DataHub core/sea-level-rise 'epa-sea-level.csv' (page https://datahub.io/core/sea-level-rise; file https://datahub.io/core/sea-level-rise/_r/-/data/epa-sea-level.csv redirecting to https://r2.datahub.io/clt98oxmx0008jm0844bz4jv0/main/raw/data/epa-sea-level.csv)",
+        "outcome": "fetched 2026-11-28 as text and compared: identical to the local file - 144 rows, years 1880-2023, same five column names in the same order, identical missing-value pattern, 433 of 433 numeric cells equal (max abs difference 0). The package title says 1880-2014 but the file holds 1880-2023. DataHub is a third party; whether its file came unmodified from EPA is not established."
+      }
+    ],
+    "what_would_settle_it": "A person with normal network access downloads EPA's official Figure 1 CSV for the 1880-2023 edition (the EPA technical documentation of June 2024 describes 1880-2023, NOAA retrieved 2024-03-01) and the DataHub file, records URL and time, compares checksums and values (python -m scripts.compare_with_reference), and reads the licence terms. Only then may download_url/retrieval_timestamp/licence of the local file be filled in.",
+    "content_comparisons": [
+      {
+        "comparison_date": "2026-11-28",
+        "reference": "DataHub core/sea-level-rise epa-sea-level.csv (third-party)",
+        "reference_url": "https://r2.datahub.io/clt98oxmx0008jm0844bz4jv0/main/raw/data/epa-sea-level.csv",
+        "method": "reference text obtained with a fetch tool (a transcription, not a saved byte-exact download), parsed with pandas and compared with epa-sea-level.csv; two fetches (rows 1880-1984, rows 1985-2023)",
+        "rows_local": 144,
+        "rows_reference": 144,
+        "columns_identical_in_order": true,
+        "years_identical": true,
+        "missing_pattern_identical": true,
+        "numeric_cells_compared": 433,
+        "numeric_cells_equal": 433,
+        "max_abs_difference": 0.0,
+        "per_column": {
+          "CSIRO Adjusted Sea Level": "134/134",
+          "Lower Error Bound": "134/134",
+          "Upper Error Bound": "134/134",
+          "NOAA Adjusted Sea Level": "31/31"
+        },
+        "not_established": [
+          "file checksum equality (reference bytes not obtained)",
+          "that DataHub's file is an unmodified EPA download",
+          "the retrieval date or URL used to obtain the LOCAL file"
+        ],
+        "how_to_close_the_gap": "Download the DataHub file (and EPA's current Figure 1 CSV) with a normal browser/curl, run 'python -m scripts.compare_with_reference <file>' and compare sha256sum output with the registry value."
+      },
+      {
+        "comparison_date": "2026-11-28",
+        "reference": "EPA Figure 1 CSV, August 2016 edition (publisher file)",
+        "reference_url": "https://www.epa.gov/sites/default/files/2016-08/sea-level_fig-1.csv",
+        "method": "text fetched and compared on overlapping years 1880-2015",
+        "result": "CSIRO 1880-1989 equal (110/110 rows, 3 columns); CSIRO 1990-2013 differ (24 years in the CSIRO column, max 0.0906 in across the three CSIRO columns); NOAA 0/23 equal (max 0.2586 in)",
+        "conclusion": "local file is not this edition; the later CSIRO/NOAA vintages in the local file are not explained by this edition"
+      }
+    ]
+  }
+}

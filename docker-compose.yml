@@ -1,0 +1,14 @@
+# Convenience wrapper around `docker run` - one service, no orchestration.
+# Usage: docker compose up --build        (then open http://localhost:8501)
+# Configuration is optional; see .env.example. Compose does not need a .env file.
+
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"   # bound to localhost; change to "8501:8501" to expose on the network
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Generated output
+sea_level_plot.png
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Tooling caches and generated data
+.mypy_cache/
+.ruff_cache/
+data/processed/
+build/
+dist/

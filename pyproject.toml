@@ -1,0 +1,31 @@
+[project]
+name = "tidevision-ai"
+version = "3.0.0"
+description = "TIDEVISION AI - global sea-level analytics and forecasting platform"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]  # long lines in docstrings/URLs are fine
+
+[tool.ruff.lint.per-file-ignores]
+# Original freeCodeCamp certification files are kept byte-for-byte unmodified.
+"sea_level_predictor.py" = ["I001", "UP"]
+"main.py" = ["I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: runs the full evaluation pipeline"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+files = ["src"]
+exclude = ["src/visualization/legacy.py", "src/data_loader.py", "src/analysis.py"]

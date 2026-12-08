@@ -1,0 +1,9 @@
+# Runtime dependencies. Streamlit floor 1.57: st.plotly_chart/st.dataframe use width="stretch".
+streamlit>=1.57,<2.0
+pandas>=2.0,<4.0
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+plotly>=5.18,<7.0
+reportlab>=4.0   # PDF report
+openpyxl>=3.1    # Excel export

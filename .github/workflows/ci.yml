@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.10 stays in the matrix because pyproject declares >=3.10; Streamlit 1.66+ requires >=3.11, so pip
+        # resolves an older Streamlit (>=1.57,<1.66) on 3.10. The real-Streamlit AppTest runs on every entry.
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip freeze > installed-versions-${{ matrix.python-version }}.txt
+      - name: Record installed versions
+        uses: actions/upload-artifact@v4
+        with:
+          name: installed-versions-${{ matrix.python-version }}
+          path: installed-versions-${{ matrix.python-version }}.txt
+      - name: Fail early if optional UI dependencies are missing
+        run: python -c "import streamlit, plotly; print('streamlit', streamlit.__version__, 'plotly', plotly.__version__)"
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Type check (mypy)
+        if: matrix.python-version == '3.12'
+        run: mypy
+      - name: Data integrity (SHA-256 of epa-sea-level.csv vs registry)
+        run: python -m src.data.pipeline --verify-only
+      - name: Rebuild derived data from the committed dataset
+        run: python -m src.data.pipeline
+      - name: Certification contract (original freeCodeCamp solution)
+        shell: bash
+        run: |
+          set -euo pipefail
+          pytest tests/test_certification.py tests/test_data_loader.py tests/test_analysis.py -rs
+          MPLBACKEND=Agg python main.py
+      - name: Full test suite (fails on any failure and on any skipped test)
+        shell: bash
+        run: bash scripts/ci_pytest_guard.sh
+
+  audit:
+    # Advisory: reports known vulnerabilities in the declared runtime dependencies.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (also verifies the dataset checksum inside the image)
+        run: docker build -t tidevision-ai:ci .
+      - name: Start container and check health endpoint
+        run: |
+          docker run -d --name tv -p 8501:8501 tidevision-ai:ci
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:8501/_stcore/health; then echo; echo "health ok"; ok=1; break; fi
+            sleep 2
+          done
+          if [ "${ok:-0}" != "1" ]; then docker logs tv; exit 1; fi
+      - name: Container runs as a non-root user
+        run: test "$(docker exec tv id -u)" != "0"
+      - name: Container logs
+        if: always()
+        run: docker logs tv

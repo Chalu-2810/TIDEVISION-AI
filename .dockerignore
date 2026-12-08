@@ -1,0 +1,26 @@
+# VCS / CI / local tooling
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Not needed at runtime
+tests/
+docs/
+assets/
+scripts/
+*.md
+Dockerfile
+docker-compose.yml
+*.zip
+# Generated data
+data/processed/
+# Never bake secrets or local config into an image
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
