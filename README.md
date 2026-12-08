@@ -6,6 +6,8 @@ It grew out of a freeCodeCamp "Sea Level Predictor" solution 🎓, which is pres
 
 🐍 Python 3.10-3.13 · 🎈 Streamlit · 📊 Plotly · 🐳 Docker (not yet built) · 🚧 release candidate · 📜 code MIT
 
+DEMO: https://tidevision-ai-tuomvmjs3jjgqhxq2n87fh.streamlit.app/
+
 > ⚠️ **Verification status (read this first).** The analysis library, tests, PDF/Excel exports and docs were executed and pass in the author's build environment (numbers in [Testing](#-testing)). The Streamlit dashboard, real Plotly rendering, Docker image, GitHub Actions workflow and vulnerability scan have **not been executed by anyone in this record**; there is **no live deployment and no screenshots**. The dataset's download URL and retrieval date are **UNKNOWN** and its licence is **UNVERIFIED**; its values equal a third-party copy but are not verified against EPA's own file. This is a portfolio project, not a production-ready or peer-reviewed climate product. Full record: [`docs/PHASE7_ACCEPTANCE.md`](docs/PHASE7_ACCEPTANCE.md) (Phase 7: stages 1-7 implemented and tested at logic level, **none accepted** because no real-browser evidence exists; stage 8 final validation executed locally, release candidate only; plan in [`docs/PHASE7_PLAN.md`](docs/PHASE7_PLAN.md); browser-validation procedure in [`docs/WINDOWS_VALIDATION_GUIDE.md`](docs/WINDOWS_VALIDATION_GUIDE.md)), [`docs/PHASE6_ACCEPTANCE.md`](docs/PHASE6_ACCEPTANCE.md) (Phase 5: [`docs/PHASE5_ACCEPTANCE.md`](docs/PHASE5_ACCEPTANCE.md)).
 
 ---
